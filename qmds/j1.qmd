@@ -9,7 +9,9 @@ lang: fr
 # ------SORTIE -------
 format:
   revealjs:
-    theme: simple
+    theme: 
+        - simple
+        - ../bstat.scss
     slide-number: true
     show-slide-number: all
     preview-links: auto
@@ -21,7 +23,7 @@ format:
     code-overflow: scroll
     scrollable: true
     smaller: true
-    logo: ../logo.png
+    logo: ../bstat_logo.svg
     css: ../custom.css
 
 
@@ -167,7 +169,7 @@ Pour terminer,
 
 ## Premiers pas avec R et Python 
 
-<div><p style="font-size: 2em; color: blue;">Quelques commandes</p>
+<div><p style="font-size: 2em; color: #00704A;">Quelques commandes</p>
 ::::{.columns}
 
 :::{.column width="100%"}
@@ -217,7 +219,7 @@ $g \circ f \circ h \circ t(x)=g(f(h(t(x))))$, on court le risque d'ajouter ou om
 
 Dans R, avec l'opérateur pipeline (**|>** package **base** ou **%>%** du package **magrittr**), permet le calcul en une seule instruction $$v_4 \leftarrow x |> t()|>h()|>f()|>g()$$ Avec Python, dispose d'une fonction **.pipe()** que nous verrons.
 
-<div><p style="font-size: 2em; color: blue;">Variables et stockage des données</p>
+<div><p style="font-size: 2em; color: #00704A;">Variables et stockage des données</p>
 
 :::{.columns}
 
@@ -291,7 +293,7 @@ Comme on peut le voir, les syntaxes sont assez proches. Le concept de **data fra
 
 Dans les deux langages les fonctions sont stockées comme objets de type **closure** et manipulables comme des objets classiques. Une fonction peut ainsi être passée en paramètre à une autre fonction. 
 
-<div><p style="font-size: 2em; color: blue;">Les fonctions</p>
+<div><p style="font-size: 2em; color: #00704A;">Les fonctions</p>
 :::{.columns}
 
 :::{.column width="100%"}
@@ -375,7 +377,7 @@ Il est établit que $$\frac{\mbox{Aire}_{\mbox{cercle}}}{\mbox{Aire}_{\mbox{carr
 
 Pour estimer $\pi$ on simule $N$ points du carré, et fait le rapport en le nombre de points tirés, et le nombre dans le cercle.  
 
-<div><p style="font-size: 2em; color: blue;">Calcul itératif et conditions </p>
+<div><p style="font-size: 2em; color: #00704A;">Calcul itératif et conditions </p>
 
 :::{.columns}
 

@@ -1,6 +1,7 @@
 suppressPackageStartupMessages({
-  library(lubridate)
+  library(tidyverse)
   library(shiny)
+  library(shinylive)
   library(bslib)
   library(DBI)
   library(RSQLite)
@@ -66,9 +67,12 @@ calculer <- function(df, niveau, pas = c("periode", "annee")) {
                   categorie = ifelse(categorie==1,"Banque","Etablissement financier"),
                   zone      = "Zone"),
 
-      periode = switch(pas, periode=periode,annee=annee) 
+      periode = switch(pas, periode=periode_valo,annee=annee) 
     )|>group_by(entite, periode)|>reframe(
        ratios_agreges(pick(everything()))
     )|>mutate(valeur = ifelse(is.finite(valeur), valeur, NA_real_))
 }
 
+graphique <- function(id, h = "380px") {
+  plotOutput(id, height = h, fill = FALSE)
+}

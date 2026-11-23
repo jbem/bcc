@@ -11,7 +11,9 @@ nocite: |
 # ------SORTIE -------
 format:
   revealjs:
-    theme: simple
+    theme: 
+      - simple
+      - ../bstat.scss
     slide-number: true
     show-slide-number: all
     preview-links: auto
@@ -24,7 +26,7 @@ format:
     code-overflow: scroll
     scrollable: true
     smaller: true
-    logo: ../logo.png
+    logo: ../bstat_logo.svg 
     css: ../custom.css
     embed-resources: false
 

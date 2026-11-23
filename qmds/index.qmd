@@ -1,5 +1,5 @@
 ---
-title: "Formation en Data Science et Stress test pour la BCC"
+title: "Formation en Data Science et Stress test pour le secteur bancaire et financier"
 subtitle: "Introduction générale"
 author: "Justin Bem"
 date: today
@@ -9,7 +9,9 @@ lang: fr
 # ------SORTIE -------
 format:
   revealjs:
-    theme: simple
+    theme: 
+      - simple
+      - ../bstat.scss
     slide-number: true
     show-slide-number: all
     preview-links: auto
@@ -22,7 +24,7 @@ format:
     code-overflow: scroll
     scrollable: true
     smaller: true
-    logo: ../logo.png
+    logo: ../bstat_logo.svg
     css: ../custom.css
     embed-resources: false
 

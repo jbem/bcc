@@ -1,5 +1,5 @@
 ---
-title: "Jour 3"
+title: "Jour 3 : Modélisation et projections"
 subtitle: " R - Python - SQL "
 author: "Justin Bem"
 date: today
@@ -9,7 +9,9 @@ lang: fr
 # ------SORTIE -------
 format:
   revealjs:
-    theme: simple
+    theme: 
+      - simple
+      - ../bstat.scss
     slide-number: true
     show-slide-number: all
     preview-links: auto
@@ -22,7 +24,7 @@ format:
     code-overflow: scroll
     scrollable: true
     smaller: true
-    logo: ../logo.png
+    logo: ../bstat_logo.svg
     css: ../custom.css
     embed-resources: false
 
@@ -34,6 +36,8 @@ params:
 ---
 
 ```{r}
+#| echo: false 
+#| label: Initialisation
 
 #-----REPRISE DES PARAMETRES------
 scenario <-params$scenario
@@ -42,6 +46,7 @@ segment  <-params$segment
 ```
 
 ```{python}
+#| echo: false
 #| label: setup-python
 #| include: false
 
@@ -51,3 +56,304 @@ horizon  = int(r.horizon)
 segment  = r.segment
 
 ```
+
+## Programme de la journée
+
+L'objectif de la journée est d'introduire les outils économétriques de fondamentaux utilisés pour la modélisation et la projection. Les apprenants sont supposés avoir une connaissance théorique suffisante en économétrie. Les travaux devront permettre aux participants d'être en mesure de construire des modèles pour expliquer ou prévoir des phénomènes. @car2019, @faraway1 et @faraway2 constituent de très bonnes références sur le sujet.  
+
+Toute modélisation doit-être précédée d'une formulation claire et précise du problème, afin de choisir la technique de modélisation appropriée. 
+
+> La formulation d'un problème est souvent plus essentielle que sa solution qui peut être simplement une question d'habileté mathématique ou expérimentale. _Albert Einstein_
+
+## Le modèle de regréssion linéaire
+
+### Un peu d'histoire ... 
+
+Les problèmes de type régression ont été envisagés pour la première fois au XVIIIe siècle en astronomie. D'après @Dodge2008, Roger Joseph
+Boscovich est le premier scientifique à calculer les coefficients de régression linéaire entre 1755-1757. 30 ans plus tard, Simon Pierre Laplace formalise algébriquement la démarche de Boscovich. Legendre a développé la méthode des moindres carrés en 1805.
+
+Gauss a affirmé avoir développé la méthode quelques années plus tôt et a montré que les moindres carrés étaient la solution optimale lorsque les erreurs sont normalement distribuées en 1809. La méthode des moindres carrés ordinaires est exclusivement utilisée en physique à cette époque.
+
+L'utilisation du mot **régression**, principale technique de l'économetrie est attribuable à Francis Galton, [@Galton1886].
+
+Dans un article publié en 1886, **Regression Towards Mediocrity in Hereditary Stature**, il était arrivé à la conclusion que les fils de pères de grande taille ont tendance à être grands mais pas aussi grands que leurs pères, tandis que les fils de pères de petite taille ont tendance à être petits mais pas aussi petits que leurs pères.
+
+La rélation qu'il a établie entre la taille des fils (y) et celle des pères (x) est : $$ \frac{y-\bar{y}}{SD_y}=r \frac{x-\bar{x}}{SD_x} $$
+
+### Formulation 
+
+Supposons que nous souhaitons analyser la relation entre une variable $Y$ et deux variables explicatives $X_1$ et $X_2$, La relation mathématique que nous cherchons est la forme :
+
+$$Y=f(X_1,X_2,\varepsilon)$$
+
+Ici $\varepsilon$ est un terme d'erreur . La fonction $f$ étant inconnue, il est usuel en pratique de travailler sur la base d'une fonction linéaire. Le modèle linéaire va s'écrire :
+
+$$Y=\beta_0 +\beta_1 X_1 +\beta_2 X_2 +\varepsilon$$
+
+Pour un échantillon observé de taille $n$, notre modèle va s'écrire :
+
+$$y_i=\beta_0 +\beta_1 x_{1i} +\beta_2 x_{2i} +\varepsilon_i$$
+
+Cette relation peut s'écrire sous forme matricielle
+
+$$y=\beta X+\varepsilon$$
+
+avec $y=(y_1,y_2,\ldots,y_n)^T$, $\varepsilon=(\varepsilon_1,\varepsilon_2,\ldots\,\varepsilon_n)^T$, $\beta=(\beta_0,\beta_1,\beta_2)^T$ et
+$$x=\begin{pmatrix}1 & x_{11} & x_{21}\\ 1 & x_{21} & x_{22} \\ \ldots & \ldots & \ldots \\ 1 & x_{n1} & x_{n2} \end{pmatrix}$$
+
+L'estimation convergente du modèle par la methode des **moindres carrés ordinaires** requiert des hypotheses :
+
+1. Non colinéarité des variables explicatives $\mathbb{E}(X^T X)^{-1}$ existe. En cas de violation l'estimation est impossible.
+2. Indépendance des erreurs : $\varepsilon_1, \varepsilon_2,\ldots,\varepsilon_n$ sont indépendants $\forall i \neq j \mbox{ Cov}(\varepsilon_i,\varepsilon_j)=0$
+3. Exogénéité : les variables explicatives ne doivent pas être corrélées au terme d'erreur $\mathbb{E}(\varepsilon|X)=0$. Si $X$ est constante, cette condition s'écrit $\mathbb{E}(\varepsilon)=0$
+4. Homoscédasticité : Les termes d'erreur sont de variances constantes $\mathbb{E}(\varepsilon^2|X)=\sigma^2$
+5. Normalité des termes d'erreur $\varepsilon|X \sim \mathcal{N}(0,\sigma^2 I_n)$
+
+Par la méthode des moindres carrées, on obtient
+
+$$\hat{\beta}=(X^T X)^{-1} X^T y$$
+
+De même, on a $$ \mbox{Var}(\hat{\beta})= (X^T X)^{-1} \sigma^2$$
+
+et $$\hat{\sigma^2}=\frac{\hat{\varepsilon}^T \hat{\varepsilon}}{n-p}$$
+
+### Illustration
+
+Lors d'une demande d'agrement, une banque a l'obligation de fournir ces projections d'activité. A la reception d'un dossier, le superviseur, compte tenu des informations disponibles sur les banques en activité veut savoir si les projections fournies par une banque donnée son réaliste. Il peut envisager une fonction de production de la forme $$Y=F(K,L)$$ avec $Y$ niveau de production (total bilan ou valeur ajoutée), $K$ le capital , $L$ le travail (masse salariale). Cette fonction ou les fonctions inverses de demande de facteurs peuvent-être estimées par des régressions. Avec les résultats de cette estimation, le superviseur peut alors se faire une idée du caractère réaliste du dossier.  
+
+Reprenons les données sur les banques et estimons la fonction inverse de demande capitale. Nous avons vu hier que l'approximation lineaire de la relation entre le total de bilan et les fonds propres etait pertinente. Avec R on utilise la fonction **lm** et avec python la librarie **statsmodels**.  
+
+::::{.columns}
+
+:::{.column width="100%"}
+### ![](../Rlogo.png){height="0.8em" style="vertical-align: middle;"}
+
+```{r}
+#| echo: true
+#| label: lmR01
+
+
+library(DBI)
+sqcon<-dbConnect(RSQLite::SQLite(),"../dbBCC.db")
+capital<-dbReadTable(sqcon,"capital")
+regdata<-capital|>dplyr::filter(mois==9, annee==2018)
+
+reg01<-lm(fpc~bilan,data=regdata)
+
+summary(reg01)
+
+```
+
+:::
+
+:::{.column width="100%"}
+### ![](../python-logo-master-v3-TM.png){height="0.86em" style="vertical-align: middle;"}
+
+```{python}
+#| echo: true
+#| label: PythonReg01
+
+import sqlite3
+import pandas as pd
+import statsmodels.formula.api as smf 
+
+sqcon = sqlite3.connect("../dbBCC.db")
+capital = pd.read_sql_query("SELECT * FROM capital",sqcon)
+regdata = capital.query("mois == 9 and annee == 2018")
+
+reg01 = smf.ols(formula="fpc ~ bilan", data=regdata).fit()
+print(reg01.summary())
+```
+
+:::
+::::
+
+Ce modèle nous dit qu'en la ratio capital activité est de 10%, avec un intervalle de confiance entre [5%, 13%]. Le dossier en dehors de cet intervalle doivent faire l'objet d'investigation plus approfondies. Mais quelle est la validite de cette estimation par les MCO ? Vérifions la validité des hypothèses sur ce modèle. 
+
+La vérification validité des hypothèses peut se faire par des tests statistiques ou des résumés visuels. Commençons par l'approche graphique.  Dans R, les résultats d'un modèle linéaire sont stockés dans un objet de classe **lm**.  La fonction **check_model** du package **performance** permet de produire des graphiques à partir des objets comme **lm** pour les diagnostics. 
+
+::::{.columns}
+
+:::{.column width="100%"}
+### ![](../Rlogo.png){height="0.8em" style="vertical-align: middle;"}
+
+```{r}
+#| echo: true
+#| label: MCOhyp1
+library(performance)
+library(see)
+
+check_model(reg01,check=c("qq", "normality", "homogeneity", "outliers"))
+
+```
+
+:::
+
+::::
+
+Le listing python a quant à lui les tests statistiques usuelles : **Durbin-Watson(DW)** (independance), 
+**Jarque-Bera (JB)** (normalité). Le graphique et le test de DW et le graphique des résidus confirment leur independance. Le test JB rejette l'hypothèse de normalité du fait d'outliers comme le montre le **qqplot**. Le problème majeur est la violation de l'hypothèse 4 sur l'homogénéité de la variance des résidus. 
+
+Une option est alors d'utiliser une regression robuste pour mieux gérer les outliers ou une regression en logarithme pour se rapprocher de la normalité. 
+
+
+::::{.columns}
+
+:::{.column width="100%"}
+### ![](../Rlogo.png){height="0.8em" style="vertical-align: middle;"}
+
+```{r}
+#| echo: true
+#| label: RLM
+
+library(MASS)
+
+robreg01<-rlm(fpc~bilan,data=regdata)
+reg02   <-lm(log(fpc)~log(bilan),data=regdata)
+summary(robreg01)
+summary(reg02)
+
+check_model(robreg01,check=c("qq", "normality", "homogeneity", "outliers"))
+check_model(reg02,check=c("qq", "normality", "homogeneity", "outliers"))
+```
+
+:::
+
+:::{.column width="100%"}
+### ![](../python-logo-master-v3-TM.png){height="0.86em" style="vertical-align: middle;"}
+
+```{r}
+#| echo: true
+#| label: PyRLM
+
+
+```
+
+:::
+::::
+
+Le modèle en log-log est meilleur, le $R^2$ a augmenté, on se rapproche de la normalité, mais l'hypothèse 4 est toujours violé. Mais avant de traiter cette violation, regardons les transformations **ACE** et **AVAS**. Une autre approche de transformation des variables consiste à utiliser l'algorithme ACE, **Alternative Conditional Expectations** proposé par @Breiman1985 ou **Additivity Variance Stabilization** (AVAS) proposé @Tibshirani1988.
+
+L'idée de ces approches est la suivante : la relation entre deux variables $X$ et $Y$ est non linéaire, on cherche deux transformations $\theta$ et $\phi$ de $Y$ et $X$ telles que la relation entre $\theta(Y)$ et $\phi(X)$ soit linéaire. La méthode ACE recherche les transformations non-paramétriques solutions du problème :
+
+$$\rho^*(X,Y)=\rho(\theta^*,\phi^*)=\max_{\theta, \phi} \mbox{Corr}(\theta(Y),\phi(X))$$
+
+
+::::{.columns}
+
+:::{.column width="100%"}
+### ![](../Rlogo.png){height="0.8em" style="vertical-align: middle;"}
+
+```{r}
+#| echo: true
+#| label: AVASR
+
+library(ggplot2)
+library(ggpubr)
+
+y<-regdata$fpc
+x<-regdata$bilan
+
+a<-acepack::avas(x,y)
+
+p1<-data.frame(x=a$x,y=a$tx)|>ggplot(aes(x=x,y=y))+geom_point()+geom_smooth(se=F)
+p2<-data.frame(x=a$y,y=a$ty)|>ggplot(aes(x=x,y=y))+geom_point()+geom_smooth(se=F)
+p3<-data.frame(x=a$tx,y=a$ty)|>ggplot(aes(x=x,y=y))+geom_point()+geom_smooth(se=F)
+
+ggarrange(
+  p3,
+  ggarrange(p1,p2,ncol = 2,labels =c("Transformation de X","Transformation de Y")),
+  nrow = 2
+)
+```
+
+:::
+::::
+
+Par exemple **AVAS** suggère un modèle sèmi-logarithmique. Ci-après l'estimation avec R et Python. Cette transformation améliore aussi beaucoup notre modèle, mais notre hypothèse 4 est toujours violée.
+
+
+::::{.columns}
+
+:::{.column width="100%"}
+### ![](../Rlogo.png){height="0.8em" style="vertical-align: middle;"}
+
+```{r}
+#| echo: true
+#| label: SemiLogR
+
+library(MASS)
+reg03 <-lm(log(fpc)~bilan,data=regdata)
+
+summary(reg03)
+
+check_model(reg03,check=c("qq", "normality", "homogeneity", "outliers"))
+```
+
+:::
+
+:::{.column width="100%"}
+### ![](../python-logo-master-v3-TM.png){height="0.86em" style="vertical-align: middle;"}
+
+```{python}
+#| echo: true
+#| label: PySemilog
+
+import numpy as np
+
+reg03 = smf.ols(formula="np.log(fpc) ~ bilan", data=regdata).fit()
+print(reg03.summary())
+
+```
+
+:::
+::::
+
+Ce probleme peut aussi s'expliquer par la presence dans l'echantillon de deux categories de banques. Deux options : introduire cette variables dans l'analyse ou exclure une des catégories. Jusqu'à présent, nous avons essentiellement considéré des variables explicatives quantitatives. Cependant, dans de nombreuses applications, certaines caractéristiques sont de nature qualitative. Par exemple, les banques peuvent être réparties selon leur catégorie, leur pays d'implantation ou leur statut juridique.
+
+Pour introduire ces caractéristiques dans un modèle de régression, il est nécessaire de les représenter sous une forme numérique. Une approche classique consiste à utiliser des variables indicatrices (dummy variables). Supposons que notre échantillon comporte trois catégories de banques :
+
+- Banque commerciale ;
+- Banque spécialisée ;
+- Banque publique.
+
+On peut construire trois variables indicatrices : $$D_{1i}=\begin{cases} 1 & \text{ si la banque est commerciale}\\
+0 & \text{ sinon}
+\end{cases}$$
+
+On définit de la même manière $D_{2i}$ et $D_{3i}$. Le problème est que $$D_{1i}+D_{2i}+D_{3i}=1$$ les variables ne sont donc plus indépendantes, une solution usuelle consiste à éliminer une des modalités. 
+
+::::{.columns}
+
+:::{.column width="100%"}
+### ![](../Rlogo.png){height="0.8em" style="vertical-align: middle;"}
+
+```{r}
+#| echo: true
+#| label: CategReg
+
+library(dplyr)
+banque<-dbReadTable(sqcon,"banque")
+regdata<-regdata|>left_join(banque)
+
+reg04 <-lm(log(fpc)~bilan+cat,data=regdata|>mutate(cat=ifelse(categorie==1,"Banque","Autres")))
+reg05 <-lm(log(fpc)~bilan,data=regdata, subset = (categorie==1))
+
+sjPlot::tab_model(reg04,reg05,title="Gestion des categories")
+
+check_model(reg04,check=c("qq", "normality", "homogeneity", "outliers"))
+check_model(reg05,check=c("qq", "normality", "homogeneity", "outliers"))
+
+```
+:::
+::::
+
+## Extensions du modèle lineaire
+
+Lorsque les hypothèses du modèle linéaire ne sont pas vérifiées de nombreuses extensions sont envisageables.  
+
+
+## Références du chapitre
+
+::: {#refs}
+:::  

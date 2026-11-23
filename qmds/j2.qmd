@@ -1,5 +1,5 @@
 ---
-title: "Jour 2"
+title: "Jour 2 : Exploration des données et visualisation"
 subtitle: " R - Python - SQL "
 author: "Justin Bem"
 date: today
@@ -9,7 +9,9 @@ lang: fr
 # ------SORTIE -------
 format:
   revealjs:
-    theme: simple
+    theme: 
+      - simple
+      - ../bstat.scss
     slide-number: true
     show-slide-number: all
     preview-links: auto
@@ -22,7 +24,7 @@ format:
     code-overflow: scroll
     scrollable: true
     smaller: true
-    logo: ../logo.png
+    logo: ../bstat_logo.svg 
     css: ../custom.css
 filters:
   - shinylive
@@ -833,50 +835,41 @@ tab_model(reg1,reg2,title="Regréssions",digits=3,dv.labels=c("Simple","Complexe
 
 :::
 
-:::{.column width="50%"}
-### ![](../python-logo-master-v3-TM.png){height="0.86em" style="vertical-align: middle;"}
-
-```{python}
-#| echo: true
-#| label: EmptyPython
-
-```
-
-:::
 ::::
 
 
-
-::::{.columns}
-
-:::{.column width="50%"}
-### ![](../Rlogo.png){height="0.8em" style="vertical-align: middle;"}
-
-```{r}
-#| echo: true
-#| label: EmptyR
-
-```
-
-:::
-
-:::{.column width="50%"}
-### ![](../python-logo-master-v3-TM.png){height="0.86em" style="vertical-align: middle;"}
-
-```{python}
-#| echo: true
-#| label: EmptyPython
-
-```
-
-:::
-::::
 
 ## À la découverte de ![](../shiny-solo.png){height="0.86em" style="vertical-align: middle;"}
 
-
-
 Shiny est un package R qui facilite la création d'applications web interactives directement depuis R, et aucune compétence en développement web requise. Le package a été porté sur Python par ses autheurs. Shiny s'utilise de façon complémentaire avec un autre package, **bslib**, qui permet de créer des interfaces utilisateur esthétiques.
+
+Nous allons illustrer Shiny en développant une application permettant de visualiser les indicateurs de solidité financière à partir de données disponibles dans notre base de données SQLite construite hier. 
+
+```{r}
+#| echo: false
+#| label: tabisf
+#| tbl-cap: "ISF à visualiser"
+
+tabisf <- tibble::tribble(
+ ~isf, ~court,                             ~num,         ~den,      ~seuil,
+  1,   "Solvabilité (FPR/RWA)",            "fpr",        "rwa",     8,
+  2,   "Levier (FPR/Bilan)",               "fpr",        "bilan",   5,
+  3,   "Créances douteuses (NPL/Crédits)", "npl",        "credits", 10,
+  4,   "Couverture (Provisions/NPL)",      "provisions", "npl",     50,
+  5,   "Transformation (Crédits/Dépôts)",  "credits",    "depots",  NA_real_
+)
+
+tabisf|>gt()|>cols_label(
+ isf="ISF", 
+ court="Nom de l'indicateur",
+ num="Numérateur",
+ den="Dénominateur",
+ seuil="Norme prescrite" 
+)|>tab_spanner(label="Calcul",columns=c(num,den))|>cols_align(
+  align='center',columns = everything()
+)
+
+```
 
 ### Structure d'une application shiny
 
@@ -948,6 +941,7 @@ Dans le cas avec plusieurs fichiers, il y'a le dossier **www** qui apparait. Ce 
 
 ```{r}
 #| echo: false
+#| tabl-cap: "Fichiers d'une application Shiny"
 #| label: tabdescshiny
 
 # Pour executer
@@ -989,37 +983,9 @@ stresstester/
 ```
 
 
-
-
-::::{.columns}
-
-:::{.column width="50%"}
-### ![](../Rlogo.png){height="0.8em" style="vertical-align: middle;"}
-
-```{r}
-#| echo: true
-#| label: EmptyR
-
-```
-
-:::
-
-:::{.column width="50%"}
-### ![](../python-logo-master-v3-TM.png){height="0.86em" style="vertical-align: middle;"}
-
-```{r}
-#| echo: true
-#| label: EmptyPython
-
-
-```
-
-:::
-::::
-
 ### Créer une interface utilisateur
 
-La code ci-après montre comment mettre en place une interface 
+La code ci-après montre comment mettre en place une interface. Des thèmes sont fournis par **bslib**. La fonction **bs_themer()** permet de les choisir lors de l'exécution. 
 
 
 ::::{.columns}
@@ -1061,6 +1027,7 @@ shinyApp(ui = ui, server = server)
 #| viewerHeight: 500
 #| echo: false
 #| label: shinylive1
+#| eval: false
 
 library(shiny)
 library(bslib)
@@ -1084,6 +1051,121 @@ shinyApp(ui = ui, server = server)
 
 :::
 ::::
+
+
+De nombreuses autres options de structuration sont disponibles notamment **page_navbar** pour une barre de navigation horizontale. 
+
+### Les concepts de  de base
+
+Un _widget_ est un élément d’interface graphique avec lequel l’utilisateur peut interagir pour saisir une information, déclencher une action ou afficher un résultat. Les curseurs, listes déroulantes, cases à cocher, boutons et champs de texte en sont des exemples courants. Les fonctions de création de ces widgwts sont indiquées ci-dessous. Il faut à minima indiquer un identifiant du widget et le libellé. 
+
+```{r}
+#| label: tblwidgets
+#| tbl-cap: "Les fonctions de création des **widgets inputs** de Shiny"
+#| echo: false
+#| message: false
+
+library(tibble)
+
+widgets <- tribble(
+  ~fonction,                          ~description,
+  "actionButton",                     "Bouton d'action",
+  "checkboxGroupInput",               "Un groupe de cases à cocher",
+  "checkboxInput",                    "Une case à cocher unique",
+  "dateInput",                        "Un calendrier pour choisir une date",
+  "dateRangeInput",                   "Une paire de calendriers pour choisir une période",
+  "fileInput",                        "Un contrôle de téléversement de fichier",
+  "helpText",                         "Un texte d'aide à ajouter à un formulaire",
+  "numericInput",                     "Un champ de saisie de nombres",
+  "radioButtons",                     "Un ensemble de boutons radio",
+  "selectInput",                      "Une liste déroulante de choix",
+  "sliderInput",                      "Un curseur",
+  "submitButton",                     "Un bouton de validation",
+  "textInput",                        "Un champ de saisie de texte"
+)
+
+widgets$fonction <- sprintf("`%s`", widgets$fonction)
+
+kable(
+  widgets,
+  col.names = c("Fonction de création", "Crée"),
+  align = c("l", "l")
+)
+
+```
+
+ Les _reactive outputs_ , Shiny fournit une famille de fonctions qui transforment des objets R en sorties pour votre interface utilisateur. Chaque fonction crée un type de sortie spécifique.
+
+
+```{r}
+#| label: tbl-sorties
+#| tbl-cap: "Les fonctions de sortie de Shiny"
+#| echo: false
+#| message: false
+
+sorties <- tribble(
+  ~fonction,             ~cree,
+  "dataTableOutput",     "Une table de données interactive (DataTable)",
+  "htmlOutput",          "Du HTML brut",
+  "imageOutput",         "Une image",
+  "plotOutput",          "Un graphique",
+  "tableOutput",         "Un tableau",
+  "textOutput",          "Du texte",
+  "uiOutput",            "Du HTML brut",
+  "verbatimTextOutput",  "Du texte (affiché tel quel, en police à chasse fixe)"
+)
+
+sorties$fonction <- sprintf("`%s`", sorties$fonction)
+
+kable(
+  sorties,
+  col.names = c("Fonction de sortie", "Crée"),
+  align = c("l", "l")
+)
+```
+
+
+
+```{shinylive-r}
+#| standalone: true
+#| viewerHeight: 800
+#| echo: false
+#| label: tabdescwidget
+#| appDir: ../appisf
+
+shiny::runApp()
+
+```
+
+
+::::{.columns}
+
+:::{.column width="50%"}
+### ![](../Rlogo.png){height="0.8em" style="vertical-align: middle;"}
+
+```{r}
+#| echo: true
+#| label: EmptyR
+
+```
+
+:::
+
+:::{.column width="50%"}
+### ![](../python-logo-master-v3-TM.png){height="0.86em" style="vertical-align: middle;"}
+
+```{r}
+#| echo: true
+#| label: EmptyPython
+
+
+```
+
+:::
+::::
+
+
+
 
 
 ## Références du chapitre
