@@ -42,7 +42,7 @@ fortunes::fortune("ACM")|>print()
 ```
 
 
-- Le langage Python quant à lui est apparu cinq ans plus tôt en 1991, développé par **Guido van Rossum** aux Pays-Bas. Il est aujourd'hui le logiciel le plus utilisé pour l'IA. 
+- Le langage Python quant à lui est apparu cinq ans plus tôt en 1991, développé par **Guido van Rossum** aux Pays-Bas. Il est encore aujourd'hui le langage le plus utilisé pour l'IA, bien le langage **Rust** gagne énormement de terrain.  
 
 - Ce deux logiciels, se distinguent par leur flexibilité et leur interactivité. En effet, les logiciels comme SAS et SPSS ont un modèle d'analyse différée. Avec ce modèle, soumet une tâche en fournissant des données et les instructions, le logiciel effectue les analyses et imprime les informations susceptibles d'intéresser l'utilisateur qui scrute ces résultats pour extraire ce qui l'intéresse, et est limité aux processus proposés par le logiciel. 
 
@@ -59,7 +59,6 @@ L'installation de R et Python se fait en général à partir des programmes d'in
 Les deux langages sont extensibles avec une multitude de modules. Toutefois, les approches travail sont différentes. Avec R, vous chargez les modules donc vous avez besoin une fois qu'ils sont installés. C'est aussi le cas avec Python, mais avec une option supplémentaire, **les environnements virtuels**. Un environnement est un espace de travail isolé qui contient sa propre installation de bibliothèque pour un projet donnée. Ils peuvent être créés avec un outil nommé **conda** ou l'outil par défaut **venv**. 
 
 Sous Windows le code ci-après permet de créer et d'activer un environnement virtuel ;
-
 
 ```bash
 #| eval: false
@@ -85,7 +84,7 @@ La gestion des versions sur un document ou un ensemble de fichiers et dossiers n
 
 Un logiciel de gestion de version comme **Git** permet de :
 
-- conserver l'historique des modifications ;
+- Conserver l'historique des modifications ;
 - revenir à une version antérieure ;
 - travailler à plusieurs ;
 - de suivre les modifications sur de nombreux fichiers de nature différente. 
@@ -93,7 +92,7 @@ Un logiciel de gestion de version comme **Git** permet de :
 Vous pouvez travailler avec Git en local, ou mieux transférer vos données en ligne à travers des plateformes comme [**Github**](www.github.com),
  [**GitLab**](about.gitlab.com) ou encore [**Bitbucket**](www.bitbucket.org). On peut travailler avec Git de plusieurs manières.  En obtenant le programme
  depuis le site officiel, vous aurez un outil graphique et un outil de commande en ligne. La plupart des IDE (comme Positron) permette de travailler avec
- Git directement. Les participants qui n'ont pas de compte github vont commencer par en créer. 
+ Git directement. Les participants qui n'ont pas de compte Github vont commencer par en créer. 
 
 ### Concepts de base 
 
@@ -373,7 +372,7 @@ knitr::include_graphics("../Circle.png")
 
 </div>
 
-Il est établit que $$\frac{\mbox{Aire}_{\mbox{cercle}}}{\mbox{Aire}_{\mbox{carré}}}=\frac{\pi}{4} $$
+Il est établi que $$\frac{\mbox{Aire}_{\mbox{cercle}}}{\mbox{Aire}_{\mbox{carré}}}=\frac{\pi}{4} $$
 
 Pour estimer $\pi$ on simule $N$ points du carré, et fait le rapport en le nombre de points tirés, et le nombre dans le cercle.  
 
@@ -491,14 +490,14 @@ Le document va être ensuite structuré en sections, sous-sections, des référe
 
 La solidité d'une banque repose sur la qualité et le niveau de ses fonds propres. Le superviseur doit s'assurer qu'aussi bien au moment de la création que de son existance, elle dispose de fonds propres suffisants. 
 
-Le Comité de Bâle a fixé les exigences en fonds propres des banques tout au long de leur existence. A minima, les fonds propres des banques doivent toujours couvrir 8% des ses risques pondérés. Cependant, rien n'est dit sur le capital de départ d'une banque. Comment alors fixé le capital de départ d'une banque ?
+Le Comité de Bâle a fixé les exigences en fonds propres des banques tout au long de leur existence. A minima, les fonds propres des banques doivent toujours couvrir 8% des ses risques pondérés. Cependant, rien n'est dit sur le capital de départ d'une banque. Comment alors fixer le capital de départ d'une banque ?
 
 L'objectif de cet article est de proposer une approche de fixation du capital d'entrée d'une banque. La première partie présente le cadre analytique, la seconde les principaux résultats. 
 
 ## Cadre analytique
 
-Plusieurs facteurs peuvent justifier l'augmentation du capital des banques. Notamment, le développement économique avec des besoins croissants de financement et l'émergence de nouveaux. Si nous désignons par $Y$, le niveau d'activité ou de production des banques, nous pouvons écrire la fonction de demande de capital comme:
-$$K^d = F(r,Y,L)$$ $K^d $ est la demande de capital, $r$ le taux de rémunération du capital, $L$ le travail. Dans le secteur bancaire, la technologie peut être plus importante que la main d'oeuvre. La fonction de demande peut s'écrire : 
+Plusieurs facteurs peuvent justifier l'augmentation du capital des banques. Notamment, le développement économique avec des besoins croissants de financement et l'émergence de nouveaux risques. Si nous désignons par $Y$, le niveau d'activité ou de production des banques, nous pouvons écrire la fonction de demande de capital comme:
+$$K^d = F(r,Y,L)$$ $K^d$ est la demande de capital, $r$ le taux de rémunération du capital, $L$ le travail. Dans le secteur bancaire, la technologie peut être plus importante que la main d'oeuvre. La fonction de demande peut s'écrire : 
 
 $$K^d = F(r,Y,A)$$ $A$ est la technologie. La figure ci-après montre le lien entre le total de bilan et les fonds propres de la banque.
 
@@ -540,13 +539,13 @@ quarto_render("index.qmd")
 Une base de données est un ensemble de données organisées en **tables (ou relations)** liées entre elles par des identifiants communs. L'utilisateur ne souci pas de la manière dont sont stockées les informations, c'est le SGBR qui s'en charge.
 
 :::{.notes}
-Avec Excel, toute les informations sont stockées dans un seul fichier. 
+Avec Excel, toutes les informations sont stockées dans un seul fichier. 
 :::
 
 Les concepts suivants sont fondamentaux :
 
 - **Table (ou relation)** : représente une entité avec ses informations (banque, prêt, transfert);
-- **Ligne (Tuple, enregistrement)** : occurence d'une entité
+- **Ligne (Tuple, enregistrement)** : occurrence d'une entité
 - **Colonne (Attribut)** : Une caractéristique spécifique de l'entité (ex: Nom, Date_de_naissance, Montant_du_credit).
 - **Clé Primaire (Primary Key)** : L'identifiant unique d'une ligne dans une table (ex: Id_Client). Elle garantit qu'aucune ligne ne peut être confondue avec une autre.
 - **Clé Étrangère (Foreign Key)** : C'est une colonne qui fait référence à la clé primaire d'une autre table, permettant de créer une relation entre les deux.
@@ -561,7 +560,7 @@ Les concepts suivants sont fondamentaux :
 
 À la suite du travail de Codd, @sql1974 sont chargés de créer un langage capable d'interroger ces bases de données. Ils proposent un langage baptisé **SEQUEL (Structured English Query Language)**, car il a été conçu pour être aussi lisible qu'une phrase en anglais. Le changement de nom intervient pour des raisons de marque déposée (SEQUEL était déjà utilisé par une autre entreprise), le nom a été raccourci en SQL.
 
-Ce langage permet d'interagir avec une base de données realtionnelle. Il est très concis avec juste quatre commande de base. Il est structuré en plusieurs volets, un langage de manipulation des données **LMD**, langage de définition des données **LDD**, le contrôle des accès **DCL**(Data Control language). 
+Ce langage permet d'interagir avec une base de données relationnelle. Il est très concis avec juste quatre commandes de base. Il est structuré en plusieurs volets, un langage de manipulation des données **LMD**, langage de définition des données **LDD**, le contrôle des accès **DCL**(Data Control language). 
 
 ```{r}
 #| label: tabsql

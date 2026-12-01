@@ -65,20 +65,20 @@ Toute modélisation doit-être précédée d'une formulation claire et précise 
 
 > La formulation d'un problème est souvent plus essentielle que sa solution qui peut être simplement une question d'habileté mathématique ou expérimentale. _Albert Einstein_
 
-## Le modèle de regréssion linéaire
+## Le modèle de régression linéaire
 
-### Un peu d'histoire ... 
+### Un peu d'histoire...
 
 Les problèmes de type régression ont été envisagés pour la première fois au XVIIIe siècle en astronomie. D'après @Dodge2008, Roger Joseph
-Boscovich est le premier scientifique à calculer les coefficients de régression linéaire entre 1755-1757. 30 ans plus tard, Simon Pierre Laplace formalise algébriquement la démarche de Boscovich. Legendre a développé la méthode des moindres carrés en 1805.
+Boscovich est le premier scientifique à calculer les coefficients de régression linéaire entre 1755-1757. Trente ans plus tard, Simon Pierre Laplace formalise algébriquement la démarche de Boscovich. Legendre a développé la méthode des moindres carrés en 1805.
 
 Gauss a affirmé avoir développé la méthode quelques années plus tôt et a montré que les moindres carrés étaient la solution optimale lorsque les erreurs sont normalement distribuées en 1809. La méthode des moindres carrés ordinaires est exclusivement utilisée en physique à cette époque.
 
-L'utilisation du mot **régression**, principale technique de l'économetrie est attribuable à Francis Galton, [@Galton1886].
+L'utilisation du mot **régression**, principale technique de l'économétrie est attribuable à Francis Galton, [@Galton1886].
 
-Dans un article publié en 1886, **Regression Towards Mediocrity in Hereditary Stature**, il était arrivé à la conclusion que les fils de pères de grande taille ont tendance à être grands mais pas aussi grands que leurs pères, tandis que les fils de pères de petite taille ont tendance à être petits mais pas aussi petits que leurs pères.
+Dans un article publié en 1886, **Regression Towards Mediocrity in Hereditary Stature**, il était arrivé à la conclusion que les fils de pères de grande taille ont tendance à être grands, mais pas aussi grands que leurs pères, tandis que les fils de pères de petite taille ont tendance à être petits, mais pas aussi petits que leurs pères.
 
-La rélation qu'il a établie entre la taille des fils (y) et celle des pères (x) est : $$ \frac{y-\bar{y}}{SD_y}=r \frac{x-\bar{x}}{SD_x} $$
+La relation qu'il a établie entre la taille des fils (y) et celle des pères (x) est : $$ \frac{y-\bar{y}}{SD_y}=r \frac{x-\bar{x}}{SD_x} $$.
 
 ### Formulation 
 
@@ -86,7 +86,7 @@ Supposons que nous souhaitons analyser la relation entre une variable $Y$ et deu
 
 $$Y=f(X_1,X_2,\varepsilon)$$
 
-Ici $\varepsilon$ est un terme d'erreur . La fonction $f$ étant inconnue, il est usuel en pratique de travailler sur la base d'une fonction linéaire. Le modèle linéaire va s'écrire :
+Ici $\varepsilon$ est un terme d'erreur. La fonction $f$ étant inconnue, il est usuel en pratique de travailler sur la base d'une fonction linéaire. Le modèle linéaire va s'écrire :
 
 $$Y=\beta_0 +\beta_1 X_1 +\beta_2 X_2 +\varepsilon$$
 
@@ -101,27 +101,27 @@ $$y=\beta X+\varepsilon$$
 avec $y=(y_1,y_2,\ldots,y_n)^T$, $\varepsilon=(\varepsilon_1,\varepsilon_2,\ldots\,\varepsilon_n)^T$, $\beta=(\beta_0,\beta_1,\beta_2)^T$ et
 $$x=\begin{pmatrix}1 & x_{11} & x_{21}\\ 1 & x_{21} & x_{22} \\ \ldots & \ldots & \ldots \\ 1 & x_{n1} & x_{n2} \end{pmatrix}$$
 
-L'estimation convergente du modèle par la methode des **moindres carrés ordinaires** requiert des hypotheses :
+L'estimation convergente du modèle par la méthode des **moindres carrés ordinaires** requiert des hypothèses :
 
-1. Non colinéarité des variables explicatives $\mathbb{E}(X^T X)^{-1}$ existe. En cas de violation l'estimation est impossible.
+1. Non-colinéarité des variables explicatives $\mathbb{E}(X^T X)^{-1}$ existe. En cas de violation l'estimation est impossible.
 2. Indépendance des erreurs : $\varepsilon_1, \varepsilon_2,\ldots,\varepsilon_n$ sont indépendants $\forall i \neq j \mbox{ Cov}(\varepsilon_i,\varepsilon_j)=0$
 3. Exogénéité : les variables explicatives ne doivent pas être corrélées au terme d'erreur $\mathbb{E}(\varepsilon|X)=0$. Si $X$ est constante, cette condition s'écrit $\mathbb{E}(\varepsilon)=0$
 4. Homoscédasticité : Les termes d'erreur sont de variances constantes $\mathbb{E}(\varepsilon^2|X)=\sigma^2$
-5. Normalité des termes d'erreur $\varepsilon|X \sim \mathcal{N}(0,\sigma^2 I_n)$
+5. Normalité des termes d'erreur $\varepsilon|X \sim \mathcal{N}(0,\sigma^2 I_n)$.
 
 Par la méthode des moindres carrées, on obtient
 
 $$\hat{\beta}=(X^T X)^{-1} X^T y$$
 
-De même, on a $$ \mbox{Var}(\hat{\beta})= (X^T X)^{-1} \sigma^2$$
+De même, on a $$ \mbox{Var}(\hat{\beta})= (X^T X)^{-1} \sigma^2$$,
 
 et $$\hat{\sigma^2}=\frac{\hat{\varepsilon}^T \hat{\varepsilon}}{n-p}$$
 
 ### Illustration
 
-Lors d'une demande d'agrement, une banque a l'obligation de fournir ces projections d'activité. A la reception d'un dossier, le superviseur, compte tenu des informations disponibles sur les banques en activité veut savoir si les projections fournies par une banque donnée son réaliste. Il peut envisager une fonction de production de la forme $$Y=F(K,L)$$ avec $Y$ niveau de production (total bilan ou valeur ajoutée), $K$ le capital , $L$ le travail (masse salariale). Cette fonction ou les fonctions inverses de demande de facteurs peuvent-être estimées par des régressions. Avec les résultats de cette estimation, le superviseur peut alors se faire une idée du caractère réaliste du dossier.  
+Lors d'une demande d'agrément, une banque a l'obligation de fournir ces projections d'activité. À la réception d'un dossier, le superviseur, compte tenu des informations disponibles sur les banques en activité veut savoir si les projections fournies par une banque donnée son réaliste. Il peut envisager une fonction de production de la forme $$Y=F(K,L)$$ avec $Y$ niveau de production (total bilan ou valeur ajoutée), $K$ le capital, $L$ le travail (masse salariale). Cette fonction ou les fonctions inverses de demande de facteurs peuvent-être estimées par des régressions. Avec les résultats de cette estimation, le superviseur peut alors se faire une idée du caractère réaliste du dossier.  
 
-Reprenons les données sur les banques et estimons la fonction inverse de demande capitale. Nous avons vu hier que l'approximation lineaire de la relation entre le total de bilan et les fonds propres etait pertinente. Avec R on utilise la fonction **lm** et avec python la librarie **statsmodels**.  
+Reprenons les données sur les banques et estimons la fonction inverse de demande capitale. Nous avons vu hier que l'approximation linéaire de la relation entre le total de bilan et les fonds propres était pertinente. Avec R, on utilise la fonction **lm** et avec python la librairie **statsmodels**.  
 
 ::::{.columns}
 
@@ -168,9 +168,9 @@ print(reg01.summary())
 :::
 ::::
 
-Ce modèle nous dit qu'en la ratio capital activité est de 10%, avec un intervalle de confiance entre [5%, 13%]. Le dossier en dehors de cet intervalle doivent faire l'objet d'investigation plus approfondies. Mais quelle est la validite de cette estimation par les MCO ? Vérifions la validité des hypothèses sur ce modèle. 
+Ce modèle nous dit que le ratio capital activité est de 10%, avec un intervalle de confiance entre [5%, 13%]. Le dossier en dehors de cet intervalle doivent faire l'objet d'investigation plus approfondie. Mais quelle est la validité de cette estimation par les MCO ? Vérifions la validité des hypothèses sur ce modèle. 
 
-La vérification validité des hypothèses peut se faire par des tests statistiques ou des résumés visuels. Commençons par l'approche graphique.  Dans R, les résultats d'un modèle linéaire sont stockés dans un objet de classe **lm**.  La fonction **check_model** du package **performance** permet de produire des graphiques à partir des objets comme **lm** pour les diagnostics. 
+La vérification validité des hypothèses peut se faire par des tests statistiques ou des résumés visuels. Commençons par l'approche graphique. Dans R, les résultats d'un modèle linéaire sont stockés dans un objet de classe **lm**. La fonction **check_model** du package **performance** permet de produire des graphiques à partir des objets comme **lm** pour les diagnostics. 
 
 ::::{.columns}
 
@@ -191,10 +191,10 @@ check_model(reg01,check=c("qq", "normality", "homogeneity", "outliers"))
 
 ::::
 
-Le listing python a quant à lui les tests statistiques usuelles : **Durbin-Watson(DW)** (independance), 
-**Jarque-Bera (JB)** (normalité). Le graphique et le test de DW et le graphique des résidus confirment leur independance. Le test JB rejette l'hypothèse de normalité du fait d'outliers comme le montre le **qqplot**. Le problème majeur est la violation de l'hypothèse 4 sur l'homogénéité de la variance des résidus. 
+Le listing python a quant à lui les tests statistiques usuels : **Durbin-Watson(DW)** (indépendance), 
+**Jarque-Bera (JB)** (normalité). Le graphique et le test de DW et le graphique des résidus confirment leur indépendance. Le test JB rejette l'hypothèse de normalité du fait d'_outliers_ comme le montre le **qqplot**. Le problème majeur est la violation de l'hypothèse 4 sur l'homogénéité de la variance des résidus. 
 
-Une option est alors d'utiliser une regression robuste pour mieux gérer les outliers ou une regression en logarithme pour se rapprocher de la normalité. 
+Une option est alors d'utiliser une régression robuste pour mieux gérer les _outliers_ ou une régression en logarithme pour se rapprocher de la normalité. 
 
 
 ::::{.columns}
@@ -234,7 +234,7 @@ check_model(reg02,check=c("qq", "normality", "homogeneity", "outliers"))
 
 Le modèle en log-log est meilleur, le $R^2$ a augmenté, on se rapproche de la normalité, mais l'hypothèse 4 est toujours violé. Mais avant de traiter cette violation, regardons les transformations **ACE** et **AVAS**. Une autre approche de transformation des variables consiste à utiliser l'algorithme ACE, **Alternative Conditional Expectations** proposé par @Breiman1985 ou **Additivity Variance Stabilization** (AVAS) proposé @Tibshirani1988.
 
-L'idée de ces approches est la suivante : la relation entre deux variables $X$ et $Y$ est non linéaire, on cherche deux transformations $\theta$ et $\phi$ de $Y$ et $X$ telles que la relation entre $\theta(Y)$ et $\phi(X)$ soit linéaire. La méthode ACE recherche les transformations non-paramétriques solutions du problème :
+L'idée de ces approches est la suivante : la relation entre deux variables $X$ et $Y$ est non linéaire, on cherche deux transformations $\theta$ et $\phi$ de $Y$ et $X$ telles que la relation entre $\theta(Y)$ et $\phi(X)$ soit linéaire. La méthode ACE recherche les transformations non paramétriques solutions du problème :
 
 $$\rho^*(X,Y)=\rho(\theta^*,\phi^*)=\max_{\theta, \phi} \mbox{Corr}(\theta(Y),\phi(X))$$
 
@@ -270,7 +270,7 @@ ggarrange(
 :::
 ::::
 
-Par exemple **AVAS** suggère un modèle sèmi-logarithmique. Ci-après l'estimation avec R et Python. Cette transformation améliore aussi beaucoup notre modèle, mais notre hypothèse 4 est toujours violée.
+Par exemple **AVAS** suggère un modèle semi-logarithmique. Ci-après l'estimation avec R et Python. Cette transformation améliore aussi beaucoup notre modèle, mais notre hypothèse 4 est toujours violée.
 
 
 ::::{.columns}
@@ -309,9 +309,9 @@ print(reg03.summary())
 :::
 ::::
 
-Ce probleme peut aussi s'expliquer par la presence dans l'echantillon de deux categories de banques. Deux options : introduire cette variables dans l'analyse ou exclure une des catégories. Jusqu'à présent, nous avons essentiellement considéré des variables explicatives quantitatives. Cependant, dans de nombreuses applications, certaines caractéristiques sont de nature qualitative. Par exemple, les banques peuvent être réparties selon leur catégorie, leur pays d'implantation ou leur statut juridique.
+Ce problème peut aussi s'expliquer par la présence dans l'échantillon de deux catégories de banques. Deux options : introduire cette variable dans l'analyse ou exclure une des catégories. Jusqu'à présent, nous avons essentiellement considéré des variables explicatives quantitatives. Cependant, dans de nombreuses applications, certaines caractéristiques sont de nature qualitative. Par exemple, les banques peuvent être réparties selon leur catégorie, leur pays d'implantation ou leur statut juridique.
 
-Pour introduire ces caractéristiques dans un modèle de régression, il est nécessaire de les représenter sous une forme numérique. Une approche classique consiste à utiliser des variables indicatrices (dummy variables). Supposons que notre échantillon comporte trois catégories de banques :
+Pour introduire ces caractéristiques dans un modèle de régression, il est nécessaire de les représenter sous une forme numérique. Une approche classique consiste à utiliser des variables indicatrices (_dummy variables_). Supposons que notre échantillon comporte trois catégories de banques :
 
 - Banque commerciale ;
 - Banque spécialisée ;
@@ -348,7 +348,7 @@ check_model(reg05,check=c("qq", "normality", "homogeneity", "outliers"))
 :::
 ::::
 
-## Extensions du modèle lineaire
+## Extensions du modèle linéaire
 
 Lorsque les hypothèses du modèle linéaire ne sont pas vérifiées de nombreuses extensions sont envisageables.  
 

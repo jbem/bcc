@@ -52,7 +52,7 @@ Elle comprend la transformation des données, la visualisation et la modélisati
 
 ### Communication 
 
-Nous aborderons deux approches de communications des rapports rédigés et des dashbarods intercatifs. 
+Nous aborderons deux approches de communications des rapports rédigés et des dashboards interactifs. 
 
 
 ## Importation et nettoyage des données
@@ -75,9 +75,9 @@ Avec R, il existe de nombreux outils de lectures de données. Le tableau ci-apr�
 
 ```
 
-En Python, la situation est plus centralisée autour de Pandas, même si Pandas s'appuie souvent sur d'autres bibliothèques en arrière-plan.
+En Python, la situation est plus centralisée autour de Pandas, même si Pandas s'appuie aussi sur d'autres bibliothèques en arrière-plan.
 
-Nous avons vu hier, la lecture depuis une base de données (SQlite) et des fichiers Excel. C'est le cas les plus fréquents, mais on rencontre aussi des fichiers **.csv** ou **.txt**. Dans le répertoire data de votre repo, vous avez deux fichiers nommés **teams.csv** et **squads_and_players.csv** que nous allons importer dans R et Python. Ces fichiers comportent les informations sur les pays qui ont participé au mondial 2026. 
+Nous avons vu hier, la lecture depuis une base de données (SQlite) et des fichiers Excel. C'est le cas les plus fréquents, mais on rencontre aussi des fichiers **.csv** ou **.txt**. Dans le répertoire data de votre _repo_, vous avez deux fichiers nommés **teams.csv** et **squads_and_players.csv** que nous allons importer dans R et Python. Ces fichiers comportent les informations sur les pays qui ont participé au mondial 2026. 
 
 ::::{.columns}
 
@@ -703,13 +703,13 @@ tibble(
 
 ```
 
-Avec Python, la librarie **great_tables** est la reprise du package R **gt**
+Avec Python, la librairie **great_tables** est la reprise du package R **gt**
  pour produire des tableaux.
 
 
 ### Les statistiques descriptives
 
-Deux options sont envisageables. La première consiste à produire soi-même les indicateurs à présenter et la seconde à utiliser les packages qui fournissent un résumé en fonction de la nature des données. Cette dernière approche estassez similaire aux logiciels comme SPSS.
+Deux options sont envisageables. La première consiste à produire soi-même les indicateurs à présenter et la seconde à utiliser les packages qui fournissent un résumé en fonction de la nature des données. Cette dernière approche est assez similaire aux logiciels comme SPSS.
 
 Dans le code ci-après, nous produisons le tableau de données et l'affichons dans le rapport avec le package **gt**. Ce package symboliquement signifie **grammar of table**, à l'image de la **grammar of graphic** qui a inspiré ggplot.   
 
@@ -814,7 +814,7 @@ capital|>left_join(banque)|>filter(mois==12 )|>tbl_summary(
 
 ### Les modèles économétriques
 
-Ils occupent une place de choix dans l'analyse et produisent de nombreux resultats qui dependent de la complexité du modèle retenu. Commençons par une regréssion linéaire simple. Nous utilisons le package **sjPlot** pour l'affichage mais **stargazer** est une très bonne alternative. Ci-après sont illustrés un cas simple (la regréssion linéaire simple) et un cas complexe (modèle à effets aléatoires)
+Ils occupent une place de choix dans l'analyse et produisent de nombreux résultats qui dépendent de la complexité du modèle retenu. Commençons par une régression linéaire simple. Nous utilisons le package **sjPlot** pour l'affichage, mais **stargazer** est une très bonne alternative. Ci-après sont illustrés un cas simple (la régression linéaire simple) et un cas complexe (modèle à effets aléatoires)
 
 ::::{.columns}
 
@@ -841,7 +841,7 @@ tab_model(reg1,reg2,title="Regréssions",digits=3,dv.labels=c("Simple","Complexe
 
 ## À la découverte de ![](../shiny-solo.png){height="0.86em" style="vertical-align: middle;"}
 
-Shiny est un package R qui facilite la création d'applications web interactives directement depuis R, et aucune compétence en développement web requise. Le package a été porté sur Python par ses autheurs. Shiny s'utilise de façon complémentaire avec un autre package, **bslib**, qui permet de créer des interfaces utilisateur esthétiques.
+Shiny est un package R qui facilite la création d'applications web interactives directement depuis R, et aucune compétence en développement web requise. Le package a été porté sur Python par ses auteurs. Shiny s'utilise de façon complémentaire avec un autre package, **bslib**, qui permet de créer des interfaces utilisateur esthétiques.
 
 Nous allons illustrer Shiny en développant une application permettant de visualiser les indicateurs de solidité financière à partir de données disponibles dans notre base de données SQLite construite hier. 
 
@@ -937,7 +937,7 @@ runApp("chemin_vers_appshiny")
 :::
 ::::
 
-Dans le cas avec plusieurs fichiers, il y'a le dossier **www** qui apparait. Ce répertoire réservé aux ressources statiques accessibles par le navigateur : CSS, JavaScript, images, polices, etc. Ces ressources sont servies par Shiny lorsqu'elles sont demandées, par le navigateur. Ce dossier va jouer le même rôle, même avec une applications basée un seul fichier. 
+Dans le cas avec plusieurs fichiers, il y a le dossier **www** qui apparait. Ce répertoire réservé aux ressources statiques accessibles par le navigateur : CSS, JavaScript, images, polices, etc. Ces ressources sont servies par Shiny lorsqu'elles sont demandées, par le navigateur. Ce dossier va jouer le même rôle, même avec une application basée un seul fichier. 
 
 ```{r}
 #| echo: false
@@ -955,7 +955,7 @@ tibble(
 ```
 
 
-Un fichier **global.R** peut aussi être utiliser avec un seul fichier app.R. Shiny a le concept de module qui permet d'imbriquer plusieurs blocs ui+server en une seule application. Le code peut aussi être scindé en plusieurs fichiers R et gérer des multiples ressources. Imaginons une application shiny pour les stress test.
+Un fichier **global.R** peut aussi être utilisé avec un seul fichier app.R. Shiny a le concept de module qui permet d'imbriquer plusieurs blocs ui+server en une seule application. Le code peut aussi être scindé en plusieurs fichiers R et gérer des multiples ressources. Imaginons une application shiny pour les stress test.
 
 
 ```text
@@ -985,7 +985,7 @@ stresstester/
 
 ### Créer une interface utilisateur
 
-La code ci-après montre comment mettre en place une interface. Des thèmes sont fournis par **bslib**. La fonction **bs_themer()** permet de les choisir lors de l'exécution. 
+Le code ci-après montre comment mettre en place une interface. Des thèmes sont fournis par **bslib**. La fonction **bs_themer()** permet de les choisir lors de l'exécution. 
 
 
 ::::{.columns}
@@ -1057,7 +1057,7 @@ De nombreuses autres options de structuration sont disponibles notamment **page_
 
 ### Les concepts de  de base
 
-Un _widget_ est un élément d’interface graphique avec lequel l’utilisateur peut interagir pour saisir une information, déclencher une action ou afficher un résultat. Les curseurs, listes déroulantes, cases à cocher, boutons et champs de texte en sont des exemples courants. Les fonctions de création de ces widgwts sont indiquées ci-dessous. Il faut à minima indiquer un identifiant du widget et le libellé. 
+Un _widget_ est un élément d’interface graphique avec lequel l’utilisateur peut interagir pour saisir une information, déclencher une action ou afficher un résultat. Les curseurs, listes déroulantes, cases à cocher, boutons et champs de texte en sont des exemples courants. Les fonctions de création de ces widgets sont indiquées ci-dessous. Il faut à minima indiquer un identifiant du widget et le libellé. 
 
 ```{r}
 #| label: tblwidgets
@@ -1163,9 +1163,6 @@ shiny::runApp()
 
 :::
 ::::
-
-
-
 
 
 ## Références du chapitre
